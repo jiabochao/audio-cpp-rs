@@ -90,6 +90,7 @@ mod audio;
 pub mod catalog;
 mod error;
 mod ffi;
+mod log;
 mod model;
 mod pool;
 mod request;
@@ -103,10 +104,13 @@ pub use audio_cpp_sys as sys;
 
 pub use audio::{AudioBuffer, AudioRef};
 pub use error::{Error, ErrorKind, Result};
+pub use log::{LogLevel, clear_log_callback, set_log_callback};
 pub use model::{Model, ModelConfig, ModelInfo, OptionInfo, OptionScope, Options, Registry};
 pub use pool::{CancelToken, ModelConfigKey, PoolConfig, PoolStats, PooledSession, SessionPool, SessionSpec};
 pub use request::Request;
-pub use result::{ArtifactKind, ArtifactRef, NamedAudio, ResultView, Segment, SpeakerTurn, TaskResult, Text, Word};
+pub use result::{
+    ArtifactKind, ArtifactRef, CustomSchema, NamedAudio, ResultView, Segment, SpeakerTurn, TaskResult, Text, Word,
+};
 pub use session::{
     Event, OfflineSession, StreamInputKind, StreamOutputKind, StreamPolicy, StreamingSession, VoiceActivity,
     VoiceActivityKind,

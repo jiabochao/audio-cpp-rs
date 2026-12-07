@@ -347,10 +347,12 @@ impl Model {
         task: &Task,
         mode: Mode,
         backend: &BackendConfig,
+        backend_impl: Option<&str>,
         options: Option<&Options>,
     ) -> Result<NonNull<sys::audiocpp_session>> {
         let task = task.c_string()?;
         let raw = backend.raw()?;
+        let backend_impl = opt_c_string(backend_impl, "backend impl")?;
         create(
             |out| {
                 // The lock guards native state, not Rust data, and the C ABI
@@ -360,11 +362,12 @@ impl Model {
                 let _guard = SESSION_CREATION.lock().unwrap_or_else(PoisonError::into_inner);
                 // SAFETY: all pointers outlive the call.
                 unsafe {
-                    sys::audiocpp_session_create(
+                    sys::audiocpp_session_create_with_impl(
                         self.as_ptr(),
                         task.as_ptr(),
                         mode.as_c_str().as_ptr(),
                         &raw,
+                        opt_ptr(&backend_impl),
                         options_ptr(options),
                         out,
                     )
@@ -382,7 +385,21 @@ impl Model {
         backend: &BackendConfig,
         options: Option<&Options>,
     ) -> Result<OfflineSession> {
-        let ptr = self.create_session(&task.into(), Mode::Offline, backend, options)?;
+        let ptr = self.create_session(&task.into(), Mode::Offline, backend, None, options)?;
+        // SAFETY: a fresh session handle whose ownership we take.
+        Ok(unsafe { OfflineSession::from_raw(ptr) })
+    }
+
+    /// Creates an offline session for `task` using an explicit backend
+    /// implementation (empty selects the default).
+    pub fn offline_session_with_impl(
+        &self,
+        task: impl Into<Task>,
+        backend: &BackendConfig,
+        backend_impl: &str,
+        options: Option<&Options>,
+    ) -> Result<OfflineSession> {
+        let ptr = self.create_session(&task.into(), Mode::Offline, backend, Some(backend_impl), options)?;
         // SAFETY: a fresh session handle whose ownership we take.
         Ok(unsafe { OfflineSession::from_raw(ptr) })
     }
@@ -394,7 +411,21 @@ impl Model {
         backend: &BackendConfig,
         options: Option<&Options>,
     ) -> Result<StreamingSession> {
-        let ptr = self.create_session(&task.into(), Mode::Streaming, backend, options)?;
+        let ptr = self.create_session(&task.into(), Mode::Streaming, backend, None, options)?;
+        // SAFETY: as above.
+        Ok(unsafe { StreamingSession::from_raw(ptr) })
+    }
+
+    /// Creates a streaming session for `task` using an explicit backend
+    /// implementation (empty selects the default).
+    pub fn streaming_session_with_impl(
+        &self,
+        task: impl Into<Task>,
+        backend: &BackendConfig,
+        backend_impl: &str,
+        options: Option<&Options>,
+    ) -> Result<StreamingSession> {
+        let ptr = self.create_session(&task.into(), Mode::Streaming, backend, Some(backend_impl), options)?;
         // SAFETY: as above.
         Ok(unsafe { StreamingSession::from_raw(ptr) })
     }

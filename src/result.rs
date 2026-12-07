@@ -104,6 +104,13 @@ pub struct Text {
     pub language: String,
 }
 
+/// Structured JSON output returned by tasks such as audio classification.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CustomSchema {
+    pub schema: String,
+    pub data: String,
+}
+
 /// A time span in input samples, e.g. a VAD speech segment or an ASR chunk.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Segment {
@@ -188,6 +195,17 @@ impl ResultView {
             return Ok(None);
         }
         Ok(Some(unsafe { Text { text: owned_string(text), language: owned_string(language) } }))
+    }
+
+    /// Custom-schema JSON output (e.g. from audio classification), if any.
+    pub fn custom_schema(&self) -> Result<Option<CustomSchema>> {
+        let (mut schema, mut data): (*const c_char, *const c_char) = (ptr::null(), ptr::null());
+        // SAFETY: valid handle; strings copied immediately.
+        let status = unsafe { sys::audiocpp_result_custom_schema(self.raw(), &mut schema, &mut data) };
+        if !optional(status)? {
+            return Ok(None);
+        }
+        Ok(Some(unsafe { CustomSchema { schema: owned_string(schema), data: owned_string(data) } }))
     }
 
     pub fn segments(&self) -> Result<Vec<Segment>> {
@@ -317,6 +335,7 @@ impl std::fmt::Debug for ResultView {
         f.debug_struct("ResultView")
             .field("audio", &self.audio().map(|a| a.map(|a| (a.frames(), a.sample_rate, a.channels))))
             .field("text", &self.text())
+            .field("custom_schema", &self.custom_schema())
             .field("segments", &count(self.segments().map(|v| v.len())))
             .field("speaker_turns", &count(self.speaker_turns().map(|v| v.len())))
             .field("words", &count(self.words().map(|v| v.len())))

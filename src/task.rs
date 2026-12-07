@@ -162,6 +162,7 @@ impl fmt::Display for Mode {
 
 /// Compute backend for a session (`--backend`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+#[non_exhaustive]
 pub enum Backend {
     #[default]
     Cpu,
@@ -170,6 +171,8 @@ pub enum Backend {
     Hip,
     Vulkan,
     Metal,
+    WebGpu,
+    Sycl,
     /// The best backend compiled into the library.
     Best,
 }
@@ -182,6 +185,8 @@ impl Backend {
             Backend::Hip => "hip",
             Backend::Vulkan => "vulkan",
             Backend::Metal => "metal",
+            Backend::WebGpu => "webgpu",
+            Backend::Sycl => "sycl",
             Backend::Best => "best",
         }
     }
@@ -193,6 +198,8 @@ impl Backend {
             Backend::Hip => c"hip",
             Backend::Vulkan => c"vulkan",
             Backend::Metal => c"metal",
+            Backend::WebGpu => c"webgpu",
+            Backend::Sycl => c"sycl",
             Backend::Best => c"best",
         }
     }
@@ -208,6 +215,8 @@ impl FromStr for Backend {
             "hip" | "rocm" => Backend::Hip,
             "vulkan" => Backend::Vulkan,
             "metal" => Backend::Metal,
+            "webgpu" => Backend::WebGpu,
+            "sycl" => Backend::Sycl,
             "best" | "auto" => Backend::Best,
             other => return Err(crate::Error::invalid_argument(format!("unknown backend {other:?}"))),
         })

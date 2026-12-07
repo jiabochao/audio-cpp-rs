@@ -123,6 +123,7 @@ fn offline_vad() {
     }
     assert!(first.audio().unwrap().is_none(), "a VAD result carries no audio");
     assert!(first.text().unwrap().is_none());
+    assert!(first.custom_schema().unwrap().is_none());
 
     // Session reuse must be deterministic, and results outlive the session.
     let second = session.run(&request).unwrap();
@@ -199,4 +200,24 @@ fn request_setters_accept_valid_input() {
     let index = request.add_artifact(ArtifactKind::SpeakerEmbedding, "spk", &[1, 2, 3]).unwrap();
     request.set_artifact_meta(index, "dim", "3").unwrap();
     assert_eq!(request.set_artifact_meta(index + 1, "k", "v").unwrap_err().kind(), ErrorKind::OutOfRange);
+}
+
+#[test]
+fn session_with_impl_and_log_callback() {
+    let seen = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let seen_cb = seen.clone();
+    audio_cpp::set_log_callback(move |_level, _text| {
+        seen_cb.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    });
+
+    let registry = Registry::new().unwrap();
+    let model = silero(&registry);
+    let mut session =
+        model.offline_session_with_impl(Task::Vad, &BackendConfig::default().threads(1), "", None).unwrap();
+    let sample = load_sample();
+    let request = Request::with_audio(sample.as_ref()).unwrap();
+    let result = session.run(&request).unwrap();
+    assert!(!result.segments().unwrap().is_empty());
+
+    audio_cpp::clear_log_callback();
 }

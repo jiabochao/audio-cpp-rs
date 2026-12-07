@@ -101,7 +101,7 @@ for file in package.files()? {
 2. **下载预编译包**：按目标平台和后端特性下载上游 release 中的 `audio-<tag>-lib-<platform>-<backend>`，用 GitHub 公布的 sha256 校验，并检查包内头文件的 ABI 版本。
 3. **源码构建**：下载 `audio-cpp-sys/build.rs` 中固定 commit 的上游源码，用 CMake 构建（需要 C++17 编译器和 CMake）。下载的头文件必须与绑定完全一致。
 
-预编译包固定使用与源码 commit 对应的 release（目前是 **v0.9.2**，这是上游第一个带 lib 包的版本）。这样构建结果可以复现，而且缓存之后不需要联网。固定版本的包名和 sha256 记录在 `build.rs` 里（由 `scripts/pin-release.py` 生成）。所以下载时完全不调用 GitHub API，不受 CI 机器和办公网络共用的匿名限额影响；校验用的 digest 也是固定的，不会随下载一起被替换。如果想跟随上游最新版，设置 `AUDIOCPP_RELEASE=latest`。
+预编译包固定使用与源码 commit 对应的 release（目前是 **v0.9.7**）。这样构建结果可以复现，而且缓存之后不需要联网。固定版本的包名和 sha256 记录在 `build.rs` 里（由 `scripts/pin-release.py` 生成）。所以下载时完全不调用 GitHub API，不受 CI 机器和办公网络共用的匿名限额影响；校验用的 digest 也是固定的，不会随下载一起被替换。如果想跟随上游最新版，设置 `AUDIOCPP_RELEASE=latest`。
 
 下载内容和编译产物存放在**持久缓存**里，缓存键包含所有会影响产物的因素：commit、目标平台、特性、模型集、编译器参数。缓存位置：
 
@@ -125,7 +125,7 @@ for file in package.files()? {
 | `AUDIOCPP_LIB_DIR` | 链接已有的库，跳过其他所有步骤 |
 | `AUDIOCPP_CACHE_DIR` | 缓存位置；设为 `off` 时全部放在 `OUT_DIR` 里 |
 | `AUDIOCPP_OFFLINE` | 设为 `1` 时禁止联网。`cargo --offline` 不一定会传递给构建脚本，所以需要这个开关 |
-| `AUDIOCPP_RELEASE` | 要下载的 release tag，或设为 `latest`；默认使用固定的版本（v0.9.2） |
+| `AUDIOCPP_RELEASE` | 要下载的 release tag，或设为 `latest`；默认使用固定的版本（v0.9.7） |
 | `AUDIOCPP_CUDA_VERSION` | CUDA 版本，例如 `12.8`；默认取最旧的版本，对显卡驱动要求最低 |
 | `AUDIOCPP_PORTABLE` | 默认开启：使用 `-portable` 的 CPU/Vulkan 包，任何 x86-64 CPU 都能运行。设为 `0` 时改用按上游构建机 CPU 调优的包：CPU 推理更快，但在缺少相应指令集的 CPU 上会因非法指令而崩溃 |
 | `AUDIOCPP_GITHUB_API`、`GITHUB_TOKEN` | API 镜像地址；提高 API 调用限额 |

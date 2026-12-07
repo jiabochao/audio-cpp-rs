@@ -138,6 +138,8 @@ fn spec_task(name: &str) -> Option<Task> {
         "clone" | "clon" => Task::VoiceCloning,
         "design" | "vdes" => Task::VoiceDesign,
         "speaker" | "spk" => Task::Speaker,
+        "wake_word" | "wake" => Task::WakeWord,
+        "classify" | "cls" => Task::Classification,
         other => Task::from(other),
     })
 }

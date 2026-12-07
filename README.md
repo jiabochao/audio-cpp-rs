@@ -136,7 +136,7 @@ piece by piece.
    CMake). The downloaded header must match the bindings exactly.
 
 The prebuilt release is pinned to the one matching the source commit
-(currently **v0.9.2**, upstream's first release with library archives), so a
+(currently **v0.9.7**), so a
 build is reproducible and, once cached, needs no network. The pinned
 release's archive names and sha256 digests are recorded in `build.rs`
 (`scripts/pin-release.py`), so it downloads without touching the GitHub API —
@@ -165,7 +165,7 @@ a cache hit takes seconds. Concurrent builds coordinate with file locks.
 | `AUDIOCPP_LIB_DIR` | link an existing library, skip everything else |
 | `AUDIOCPP_CACHE_DIR` | cache location; `off` keeps everything in `OUT_DIR` |
 | `AUDIOCPP_OFFLINE` | `1` forbids network access (`cargo --offline` is not visible to build scripts) |
-| `AUDIOCPP_RELEASE` | release tag to download, or `latest`; default the pinned release (v0.9.2) |
+| `AUDIOCPP_RELEASE` | release tag to download, or `latest`; default the pinned release (v0.9.7) |
 | `AUDIOCPP_CUDA_VERSION` | CUDA flavour, e.g. `12.8`; default the oldest, which asks least of the driver |
 | `AUDIOCPP_PORTABLE` | Default on: the `-portable` CPU/Vulkan archives, which run on any x86-64 CPU. `0` selects the archives tuned to upstream's build machine — faster on CPU, but they crash with an illegal instruction on CPUs that lack its extensions |
 | `AUDIOCPP_GITHUB_API`, `GITHUB_TOKEN` | API mirror; higher rate limit |

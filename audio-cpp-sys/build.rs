@@ -47,10 +47,10 @@ mod archive;
 
 const UPSTREAM: &str = "0xShug0/audio.cpp";
 /// Upstream commit the bindings were generated from; used for source builds.
-const SOURCE_COMMIT: &str = "52118521b338aaa376ad58350ec772342993485b";
+const SOURCE_COMMIT: &str = "b913f2e4cfc731eb97712af5545d80f3dbd68cad";
 /// Release whose prebuilt archives match [`SOURCE_COMMIT`]. `AUDIOCPP_RELEASE`
 /// overrides it; `latest` follows upstream's newest release instead.
-const PREBUILT_RELEASE: &str = "v0.9.2";
+const PREBUILT_RELEASE: &str = "v0.9.7";
 /// Library and CUDA runtime archives of [`PREBUILT_RELEASE`] with their
 /// sha256, written by `scripts/pin-release.py`. Building against the pinned
 /// release needs no GitHub API call — anonymous calls are rate limited per IP,
@@ -59,47 +59,47 @@ const PREBUILT_RELEASE: &str = "v0.9.2";
 const PREBUILT_ASSETS: &[(&str, &str)] = &[
     // BEGIN PREBUILT_ASSETS (generated)
     (
-        "audio-v0.9.2-cudart-ubuntu-x64-cuda12.8.tar.gz",
-        "2a946a0e9f1278c9318bd4cc8cb2c8915ec966a8cb014795bcdf3fc7153da973",
+        "audio-v0.9.7-cudart-ubuntu-x64-cuda12.8.tar.gz",
+        "739cc30e7df099c93b0adbbe30c87a088a8b844e420d3024ab8a17fe9aeb2ed5",
     ),
     (
-        "audio-v0.9.2-cudart-ubuntu-x64-cuda13.3.tar.gz",
-        "7619300961d7a721f07de655cf2f5e5107c673a15ddacb0204ea9663f9f4253e",
+        "audio-v0.9.7-cudart-ubuntu-x64-cuda13.3.tar.gz",
+        "4abb53720f6b0cd213e437f9174f37462c143c00e5331835bb6339b1c3738cf0",
     ),
     (
-        "audio-v0.9.2-cudart-windows-x64-cuda12.4.zip",
-        "50e278d213daa38e782a10b501b764c5c0738381898dacee7243101b890eeb0d",
+        "audio-v0.9.7-cudart-windows-x64-cuda12.4.zip",
+        "4a4118d416c211671709c2237cd0ea3b8be4783f02ad894dff8571fabf4cc99a",
     ),
     (
-        "audio-v0.9.2-cudart-windows-x64-cuda13.3.zip",
-        "f3bb616e43f4b8aec4be7f2c2b323aec381a1993bac382401a011c121c126e59",
+        "audio-v0.9.7-cudart-windows-x64-cuda13.3.zip",
+        "09da3ba1498629ffd21a085ae14d66cc191f3c80faec30307a04301419da74b0",
     ),
-    ("audio-v0.9.2-lib-macos-arm64-metal.tar.gz", "781939ba177f379b3bb6b3c9dfd056478d620ee63f783ef2b8119ec25d478571"),
-    ("audio-v0.9.2-lib-macos-x64-metal.tar.gz", "b931f2cbdad2de12e8f1fc3be7aa42c5c548d42cfe3a77878fe0ccdb308756a2"),
+    ("audio-v0.9.7-lib-macos-arm64-metal.tar.gz", "1665647b04a3f4692ca659507c954fb2982a8db207665076fbf6bcbbe5d5c2a7"),
+    ("audio-v0.9.7-lib-macos-x64-metal.tar.gz", "4b1da565907c54c5d1f001b866d83c08c03ae69ca9a64e0e84ecba0fb7091bbf"),
     (
-        "audio-v0.9.2-lib-ubuntu-x64-cpu-portable.tar.gz",
-        "1769a744dddf452347b2a732b17c3e470d2daad0fb1b5051d91fd7dd93cd119d",
+        "audio-v0.9.7-lib-ubuntu-x64-cpu-portable.tar.gz",
+        "6e9970ae16fc53eead422226e52678c40714a3f889110c973132a92737e3b776",
     ),
-    ("audio-v0.9.2-lib-ubuntu-x64-cpu.tar.gz", "9caf953d5fa02eb9fb7690b5238ea5535b82d0b53cae3b31882f3e2260ef0d1c"),
-    ("audio-v0.9.2-lib-ubuntu-x64-cuda12.8.tar.gz", "d59dc4c612bfe0dc4f9b33161db30f33bf9afa9de6e7f73d37f9b212aa25e0c0"),
-    ("audio-v0.9.2-lib-ubuntu-x64-cuda13.3.tar.gz", "840ddf53bac3f3581817401c8d6a67557048a6f6a2f2319ee48be78db8af1737"),
+    ("audio-v0.9.7-lib-ubuntu-x64-cpu.tar.gz", "06e5ffcf7d78df020f97dd12344051e3ad39f4c47e9aa743a2fd518115a4dbef"),
+    ("audio-v0.9.7-lib-ubuntu-x64-cuda12.8.tar.gz", "f83d89b2ca79cd5ad70ca81a04d6f99433cebff74f1113a1181141c74ed30bdb"),
+    ("audio-v0.9.7-lib-ubuntu-x64-cuda13.3.tar.gz", "6185a72de5441ccc61a7fca5614fccfb9329168271cccd45067a7ca976d2687d"),
     (
-        "audio-v0.9.2-lib-ubuntu-x64-vulkan-portable.tar.gz",
-        "e2b020f319abd5451fde775cb581cb9b5291c08c5d91433c525521e777b6c57d",
+        "audio-v0.9.7-lib-ubuntu-x64-vulkan-portable.tar.gz",
+        "98596faba2c0c8e1fabc919fa17f1e8a51e43dd38b77fdf4a25a3d2f79980585",
     ),
-    ("audio-v0.9.2-lib-ubuntu-x64-vulkan.tar.gz", "f08f93b39a4f002263e58883db0feea980975087b1a5ce4355671302f4528ba3"),
+    ("audio-v0.9.7-lib-ubuntu-x64-vulkan.tar.gz", "266ae2d6a067b79ef14675a8defba6847b6641f8b0af0ed5186cbf7efb7fb05c"),
     (
-        "audio-v0.9.2-lib-windows-x64-cpu-portable.zip",
-        "85bdbbe5f5c9b85cee1d59ba4e4d90db8902d07b9a16606b87d4cfb69d77a4f4",
+        "audio-v0.9.7-lib-windows-x64-cpu-portable.zip",
+        "b95e4b9ed09719a9de2438758aa03a2c650e3a5da34b53167c399a5d4e74cf70",
     ),
-    ("audio-v0.9.2-lib-windows-x64-cpu.zip", "c3839623692ec11df8c42f702faf5b03db68de2c09aa33d85e1a86f9038ab52f"),
-    ("audio-v0.9.2-lib-windows-x64-cuda12.4.zip", "88b3bd81cda3b49799e227ff7cb73d25568730be74bcc34705a53ef4537d9145"),
-    ("audio-v0.9.2-lib-windows-x64-cuda13.3.zip", "e85a6e4b7084140019776fbcf7e9827e69df5745b8a4af471b4fbc9a52e917d2"),
+    ("audio-v0.9.7-lib-windows-x64-cpu.zip", "de8da24a8ebf7a095b8fbad727520ecce907ce0d1ebf9bc0fdefdb8078bc94a9"),
+    ("audio-v0.9.7-lib-windows-x64-cuda12.4.zip", "46fc4155ff559edc6e7495dfbe17f364d6d173aa8cecd2f18707c3363b65ba20"),
+    ("audio-v0.9.7-lib-windows-x64-cuda13.3.zip", "eb1736852c20d2e25c9eba1f0171740bab99c2a2456ee190dcb45df1e1c764d3"),
     (
-        "audio-v0.9.2-lib-windows-x64-vulkan-portable.zip",
-        "285f7e95e053807bd52cd888baa2d8a9fd1f9845305e2f17716987ffca472988",
+        "audio-v0.9.7-lib-windows-x64-vulkan-portable.zip",
+        "ae0fefbb604ee45857c8254bb3cce3d1fa566efe0f4255a89184f2077ff7ff64",
     ),
-    ("audio-v0.9.2-lib-windows-x64-vulkan.zip", "01c080d1455d4e10df4fab46f99d1a7b9119ea703db323c5691d08ffbad77afa"),
+    ("audio-v0.9.7-lib-windows-x64-vulkan.zip", "4e964a306926b159ad613154f9c680595cb06926c1e55610d0600d724cf42528"),
     // END PREBUILT_ASSETS
 ];
 /// Bumped when the layout of cached builds changes.
