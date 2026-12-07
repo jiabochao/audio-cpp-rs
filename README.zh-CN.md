@@ -174,7 +174,7 @@ cargo run --release --example tts -- <model> <family> "文本" out.wav [key=valu
 cargo run --release --example transcribe -- <model> <family> input.wav [language]
 ```
 
-升级 audio.cpp：运行 `scripts/update-upstream.sh [<tag>|<branch>|<commit>]`。它会拉取指定版本、复制头文件、重新生成绑定和模型目录，并更新固定的 commit（传入 tag 时，同时更新固定的预编译版本）；如果 ABI 主版本变了就停下来，等人工处理。`upstream-sync` 工作流每天自动运行它并开 PR。如果希望这个 PR 自动跑 CI，需要给工作流配置 PAT，因为用 `GITHUB_TOKEN` 创建的 PR 不会触发其他工作流。
+升级 audio.cpp：运行 `scripts/update-upstream.sh [<tag>|<branch>|<commit>]`。它会拉取指定版本、复制头文件、重新生成绑定和模型目录，并更新固定的 commit（传入 tag 时，同时更新固定的预编译版本）；如果 ABI 主版本变了就停下来，等人工处理。
 
 ## 许可证
 

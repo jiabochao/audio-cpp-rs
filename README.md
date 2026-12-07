@@ -220,9 +220,7 @@ cargo run --release --example transcribe -- <model> <family> input.wav [language
 
 Updating audio.cpp: `scripts/update-upstream.sh [<tag>|<branch>|<commit>]` fetches
 it, copies its header, regenerates bindings and catalog, and moves the pin (a
-tag also becomes the pinned prebuilt release); it stops on an ABI major change. The `upstream-sync` workflow runs it
-daily and opens a pull request (give it a PAT if CI should run on that PR;
-pull requests opened with `GITHUB_TOKEN` do not trigger workflows).
+tag also becomes the pinned prebuilt release); it stops on an ABI major change.
 
 ## License
 
