@@ -301,7 +301,7 @@ pub enum Mirror {
     /// `endpoint` defaults to `https://huggingface.co`; `https://hf-mirror.com`
     /// is a common alternative.
     HuggingFace { endpoint: String },
-    /// `endpoint` defaults to `https://www.modelscope.cn`.
+    /// `endpoint` defaults to `https://modelscope.cn`.
     ModelScope { endpoint: String },
 }
 
@@ -313,7 +313,7 @@ impl Default for Mirror {
 
 /// Hugging Face repositories with a known ModelScope mirror, and the
 /// mirror's name.
-const MODELSCOPE_MIRRORS: [(&str, &str); 1] = [("audio-cpp/audio.cpp-gguf", "HereIsMark/audio.cpp-gguf")];
+const MODELSCOPE_MIRRORS: [(&str, &str); 1] = [("audio-cpp/audio.cpp-gguf", "audio-cpp/audio.cpp-gguf")];
 
 /// The ModelScope mirror of a Hugging Face repository, if one is known.
 pub fn modelscope_repo(huggingface_repo: &str) -> Option<&'static str> {
@@ -326,7 +326,7 @@ impl Mirror {
     }
 
     pub fn model_scope() -> Self {
-        Mirror::ModelScope { endpoint: "https://www.modelscope.cn".into() }
+        Mirror::ModelScope { endpoint: "https://modelscope.cn".into() }
     }
 
     /// The URL of `file` of a package distributed by `download`, or `None`
@@ -413,7 +413,7 @@ mod tests {
         );
         assert_eq!(
             Mirror::model_scope().url(download, file).unwrap(),
-            "https://www.modelscope.cn/models/HereIsMark/audio.cpp-gguf/resolve/master/Qwen3-TTS-12Hz-0.6B-Base-GGUF/qwen3-tts-12hz-0.6b-base-q8_0.gguf"
+            "https://modelscope.cn/models/audio-cpp/audio.cpp-gguf/resolve/master/Qwen3-TTS-12Hz-0.6B-Base-GGUF/qwen3-tts-12hz-0.6b-base-q8_0.gguf"
         );
     }
 
